@@ -2,12 +2,24 @@ name: Check
 on: [push, pull_request]
 permissions:
   contents: read
+
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: python3 -m unittest discover -s tests
-      - run: python3 tests/catalog.py
+          persist-credentials: false
+      - name: Install pinned Kern release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/install-kern.sh
+      - name: Test utility and publisher
+        run: KERN_TEST_BIN="$(command -v kern)" python3 -m unittest discover -s tests
+      - name: Check Git provenance
+        run: python3 tests/catalog.py
+      - name: Verify archive bytes and package lifecycle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tests/integration.py --published

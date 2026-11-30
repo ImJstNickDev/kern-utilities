@@ -1,0 +1,55 @@
+name: Publish hello
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing package tag, for example hello/v1.2.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-hello-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned Kern release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/install-kern.sh
+      - name: Pack the exact tagged payload
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hello-release"
+          python3 scripts/package_release.py "$TAG" --output-dir "$RUNNER_TEMP/hello-release" > "$RUNNER_TEMP/hello-release.json"
+      - name: Create a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            echo "A release already exists for $TAG" >&2
+            exit 1
+          fi
+          expected=$(git rev-parse --verify "refs/tags/$TAG")
+          remote=$(git ls-remote --refs origin "refs/tags/$TAG" | cut -f1)
+          test "$remote" = "$expected"
+          asset=$(jq -er .asset "$RUNNER_TEMP/hello-release.json")
+          gh release create "$TAG" "$RUNNER_TEMP/hello-release/$asset" \
+            --repo "$REPO" --verify-tag --title "hello ${TAG#hello/v}" --notes "Packaged from $TAG with Kern v0.1.0."
+          jq . "$RUNNER_TEMP/hello-release.json" >> "$GITHUB_STEP_SUMMARY"
