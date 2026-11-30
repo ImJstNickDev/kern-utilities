@@ -14,6 +14,11 @@ class Hello(unittest.TestCase):
         self.assertEqual(self.run_hello().stdout, b"Hello from Kern!\n")
         self.assertEqual(self.run_hello("World").stdout, b"Hello, World!\n")
 
+    def test_help_includes_runnable_examples_outside_kern(self):
+        help_text = subprocess.check_output([HELLO, "--help"], env={"PATH": os.defpath})
+        self.assertIn(b"hello World", help_text)
+        self.assertIn(b"| hello --stdin", help_text)
+
     def test_streams(self):
         self.assertEqual(self.run_hello("--stdin", data=b"a\x00\xff").stdout,b"a\x00\xff")
         self.assertEqual(self.run_hello("--args", "a b","", "--help").stdout,b"a b\x00\x00--help\x00")
