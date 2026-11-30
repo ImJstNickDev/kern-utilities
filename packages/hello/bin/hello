@@ -7,7 +7,7 @@ usage() {
 }
 case "${1-}" in
     --help) usage ;;
-    --version) printf '%s\n' "${KERN_PACKAGE_VERSION:-1.1.0}" ;;
+    --version) printf '%s\n' "${KERN_PACKAGE_VERSION:-1.1.1}" ;;
     --env)
         printf '%s\n' "KERN_VERSION=${KERN_VERSION-}" \
             "KERN_RUNTIME_API=${KERN_RUNTIME_API-}" \
