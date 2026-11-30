@@ -30,3 +30,8 @@ class Hello(unittest.TestCase):
         self.assertIn(b"KERN_PACKAGE_ID=", result.stdout)
         self.assertNotIn(b"deliberately-not-a-token", result.stdout)
         self.assertTrue(all(s.startswith(b"KERN_") for s in result.stdout.splitlines()))
+
+    def test_paths(self):
+        result = self.run_hello("--paths")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn(f"cwd={Path.cwd()}\n".encode(), result.stdout)

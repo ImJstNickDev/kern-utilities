@@ -1,14 +1,26 @@
 schema = 1
 
 [package]
+category = "examples"
+description = "Inspect arguments, streams and the Kern runtime environment."
 name = "hello"
 path = "packages/hello"
-description = "Inspect arguments, streams and the Kern runtime environment."
-category = "examples"
 tags = ["runtime"]
 
+[[releases]]
+commit = "5912cd3df65476aa9c2aba5adbf2a9cd99784627"
+git_source = true
+kern = ">=0.1.0, <2.0.0"
+path = "packages/hello"
+platforms = ["any-linux"]
+prerelease = false
+runtime_api = 1
+tag = "hello/v1.0.0"
+version = "1.0.0"
+yanked = false
+
 [tracking]
-default = "branch"
 branches = ["main"]
+default = "release"
 default_branch = "main"
 default_distribution = "git"

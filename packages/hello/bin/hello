@@ -2,11 +2,11 @@
 usage() {
     printf '%s\n' 'hello [name]' 'hello --args [arg ...]  (NUL-delimited output)' \
         'hello --stdin           (copy standard input)' 'hello --exit-code 0..125' \
-        'hello --env' 'hello --version'
+        'hello --paths' 'hello --env' 'hello --version'
 }
 case "${1-}" in
     --help) usage ;;
-    --version) printf '%s\n' "${KERN_PACKAGE_VERSION:-1.0.0}" ;;
+    --version) printf '%s\n' "${KERN_PACKAGE_VERSION:-1.1.0}" ;;
     --env)
         printf '%s\n' "KERN_VERSION=${KERN_VERSION-}" \
             "KERN_RUNTIME_API=${KERN_RUNTIME_API-}" \
@@ -23,6 +23,7 @@ case "${1-}" in
             "KERN_DATA_DIR=${KERN_DATA_DIR-}" \
             "KERN_CACHE_DIR=${KERN_CACHE_DIR-}" \
             "KERN_STATE_DIR=${KERN_STATE_DIR-}" ;;
+    --paths) printf 'cwd=%s\npackage=%s\ndata=%s\n' "$PWD" "${KERN_PACKAGE_DIR-}" "${KERN_DATA_DIR-}" ;;
     --args)
         shift
         for value do printf '%s\0' "$value"; done ;;
