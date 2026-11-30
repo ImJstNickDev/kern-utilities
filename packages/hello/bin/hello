@@ -2,7 +2,8 @@
 usage() {
     printf '%s\n' 'hello [name]' 'hello --args [arg ...]  (NUL-delimited output)' \
         'hello --stdin           (copy standard input)' 'hello --exit-code 0..125' \
-        'hello --paths' 'hello --env' 'hello --version'
+        'hello --paths' 'hello --env' 'hello --version' 'hello --help' \
+        '' 'Examples' '  hello World' "  printf 'one line\\n' | hello --stdin"
 }
 case "${1-}" in
     --help) usage ;;
