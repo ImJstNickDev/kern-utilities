@@ -1,0 +1,35 @@
+schema = 1
+
+[package]
+name = "hello"
+version = "1.0.0"
+description = "Inspect arguments, streams and the Kern runtime environment."
+category = "examples"
+tags = ["runtime"]
+license = "MIT"
+
+[compatibility]
+kern = ">=0.1.0, <2.0.0"
+runtime_api = 1
+os = ["linux"]
+architectures = ["any"]
+
+[runtime]
+default_command = "hello"
+
+[[commands]]
+name = "hello"
+entrypoint = "bin/hello"
+interactive = false
+description = "Print a greeting or inspect the calling environment."
+
+[dependencies]
+commands = ["sh", "cat"]
+
+[permissions]
+network = false
+clipboard = false
+
+[[examples]]
+args = ["--args", "two words", ""]
+description = "Inspect two NUL-terminated arguments."
