@@ -14,7 +14,7 @@ Each versioned release uses a package-scoped tag. The corresponding catalog entr
 
 ## Verify a change
 
-The check workflow downloads Kern v0.1.0 from its official Linux x86_64 release and verifies the archive checksum. Run the same package checks locally with Python 3.11 or newer, Git, and an explicitly supplied Kern executable.
+The check workflow downloads Kern v0.1.0 from its official Linux x86_64 release and checks the archive against the published checksum and the digest pinned in this repository. Run the same package checks locally with Python 3.11 or newer, Git, and an explicitly supplied Kern executable.
 
 ```sh
 KERN_TEST_BIN="$(command -v kern)" python3 -m unittest discover -s tests
