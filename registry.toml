@@ -1,0 +1,10 @@
+schema = 1
+
+[registry]
+id = "f9970308-d48a-4e17-a232-a44456ecd969"
+name = "Kern Utilities"
+description = "The hello reference package for Kern."
+maintainer = "Kern contributors"
+
+[index]
+path = "index"

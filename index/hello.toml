@@ -1,0 +1,14 @@
+schema = 1
+
+[package]
+name = "hello"
+path = "packages/hello"
+description = "Inspect arguments, streams and the Kern runtime environment."
+category = "examples"
+tags = ["runtime"]
+
+[tracking]
+default = "branch"
+branches = ["main"]
+default_branch = "main"
+default_distribution = "git"
