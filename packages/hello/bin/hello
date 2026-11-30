@@ -8,11 +8,21 @@ case "${1-}" in
     --help) usage ;;
     --version) printf '%s\n' "${KERN_PACKAGE_VERSION:-1.0.0}" ;;
     --env)
-        for key in VERSION RUNTIME_API PACKAGE_ID PACKAGE_NAME PACKAGE_VERSION COMMAND TRACKING REVISION_ID SOURCE_COMMIT SOURCE_REF PACKAGE_DIR CONFIG_DIR DATA_DIR CACHE_DIR STATE_DIR; do
-            # Only the fixed identifiers above enter the parameter expansion.
-            eval "value=\${KERN_${key}-}"
-            printf 'KERN_%s=%s\n' "$key" "$value"
-        done ;;
+        printf '%s\n' "KERN_VERSION=${KERN_VERSION-}" \
+            "KERN_RUNTIME_API=${KERN_RUNTIME_API-}" \
+            "KERN_PACKAGE_ID=${KERN_PACKAGE_ID-}" \
+            "KERN_PACKAGE_NAME=${KERN_PACKAGE_NAME-}" \
+            "KERN_PACKAGE_VERSION=${KERN_PACKAGE_VERSION-}" \
+            "KERN_COMMAND=${KERN_COMMAND-}" \
+            "KERN_TRACKING=${KERN_TRACKING-}" \
+            "KERN_REVISION_ID=${KERN_REVISION_ID-}" \
+            "KERN_SOURCE_COMMIT=${KERN_SOURCE_COMMIT-}" \
+            "KERN_SOURCE_REF=${KERN_SOURCE_REF-}" \
+            "KERN_PACKAGE_DIR=${KERN_PACKAGE_DIR-}" \
+            "KERN_CONFIG_DIR=${KERN_CONFIG_DIR-}" \
+            "KERN_DATA_DIR=${KERN_DATA_DIR-}" \
+            "KERN_CACHE_DIR=${KERN_CACHE_DIR-}" \
+            "KERN_STATE_DIR=${KERN_STATE_DIR-}" ;;
     --args)
         shift
         for value do printf '%s\0' "$value"; done ;;
