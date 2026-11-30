@@ -8,6 +8,7 @@ path = "packages/hello"
 tags = ["runtime"]
 
 [[releases]]
+artifacts = []
 commit = "5912cd3df65476aa9c2aba5adbf2a9cd99784627"
 git_source = true
 kern = ">=0.1.0, <2.0.0"
@@ -18,6 +19,25 @@ runtime_api = 1
 tag = "hello/v1.0.0"
 version = "1.0.0"
 yanked = false
+
+[[releases]]
+commit = "4c2cc4394618de8a3a44576396e46862475e72a8"
+git_source = true
+kern = ">=0.1.0, <2.0.0"
+path = "packages/hello"
+platforms = ["any-linux"]
+prerelease = false
+runtime_api = 1
+tag = "hello/v1.1.0"
+version = "1.1.0"
+yanked = false
+
+[[releases.artifacts]]
+provider = "github-release"
+platform = "any-linux"
+asset = "hello-1.1.0-any-linux.tar.gz"
+sha256 = "40995e90a80571d22a2900c315e2aa0132b3d458a9be1aefbb6522bd3790ec26"
+size = 2067
 
 [tracking]
 branches = ["main"]
